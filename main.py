@@ -15,6 +15,10 @@ TIP = (
 
 def output_path():
     """Return the harness output path, falling back to ./output locally."""
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        os.makedirs(env_dir, exist_ok=True)
+        return os.path.join(env_dir, "entry.txt")
     try:
         os.makedirs("/output", exist_ok=True)
         probe = os.path.join("/output", ".write-probe")
